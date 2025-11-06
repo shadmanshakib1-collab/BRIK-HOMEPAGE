@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BRIK Creative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* BACKGROUND SLIDER */
+        .hero-slider {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            z-index: -1;
+        }
+        .slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 2.5s ease, transform 12s ease;
+        }
+        .slide.active { opacity: 1; transform: scale(1); }
+        .slide-1 { background-image: url('https://images.pexels.com/photos/1616403/pexels-photo-1616403.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=2'); }
+        .slide-2 { background-image: url('https://images.pexels.com/photos/6985047/pexels-photo-6985047.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=2'); }
+        .slide-3 { background-image: url('https://images.pexels.com/photos/948437/pexels-photo-948437.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=2'); }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 28px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            pointer-events: none;
+        }
+        nav > * { pointer-events: auto; }
+        .logo {
+            font-size: 28px;
+            font-weight: 200;
+            letter-spacing: 6px;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 32px;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.9;
+            transition: opacity 0.4s;
+        }
+        .nav-links a:hover { opacity: 0.6; }
+
+        /* CENTER CONTENT */
+        .center-content {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            width: 100%;
+            padding: 0 40px;
+        }
+
+        /* HERO LOGO: B R I K */
+        .main-title {
+            font-size: 340px;
+            font-weight: 100;
+            text-transform: uppercase;
+            line-height: 0.9;
+            margin-bottom: 30px;
+        }
+        .main-title span {
+            letter-spacing: 48px;
+            margin-left: 48px;
+        }
+        .main-title span:first-child { margin-left: 0; }
+
+        /* TAGLINE = 20% OF HERO SIZE */
+        .tagline-wrapper {
+            height: 100px;
+            position: relative;
+            display: inline-block;
+        }
+        .tagline {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 68px;                    /* 340px × 0.2 = 68px */
+            font-weight: 200;
+            letter-spacing: 18px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: reveal 12s infinite;
+            white-space: nowrap;
+        }
+        .tagline:nth-child(1) { animation-delay: 0s; }
+        .tagline:nth-child(2) { animation-delay: 4s; }
+        .tagline:nth-child(3) { animation-delay: 8s; }
+
+        @keyframes reveal {
+            0% { opacity: 0; transform: translateX(-50%) translateY(30px); }
+            10%, 26% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            33% { opacity: 0; transform: translateX(-50%) translateY(-25px); }
+            100% { opacity: 0; }
+        }
+
+        /* BACKGROUND SYNC */
+        .slide { animation: bg 12s infinite; }
+        .slide-2 { animation-delay: 4s; }
+        .slide-3 { animation-delay: 8s; }
+        @keyframes bg {
+            0% { opacity: 0; }
+            10%, 26% { opacity: 1; }
+            33%, 100% { opacity: 0; }
+        }
+
+        /* RESPONSIVE – TAGLINE ALWAYS 20% OF HERO */
+        @media (max-width: 1600px) {
+            .main-title { font-size: 300px; }
+            .main-title span { letter-spacing: 42px; margin-left: 42px; }
+            .tagline { font-size: 60px; letter-spacing: 16px; } /* 300 × 0.2 */
+        }
+        @media (max-width: 1440px) {
+            .main-title { font-size: 260px; }
+            .main-title span { letter-spacing: 38px; margin-left: 38px; }
+            .tagline { font-size: 52px; } /* 260 × 0.2 */
+        }
+        @media (max-width: 1024px) {
+            .main-title { font-size: 210px; }
+            .main-title span { letter-spacing: 32px; margin-left: 32px; }
+            .tagline { font-size: 42px; }
+            nav { padding: 24px 50px; }
+        }
+        @media (max-width: 768px) {
+            .main-title { font-size: 160px; }
+            .main-title span { letter-spacing: 24px; margin-left: 24px; }
+            .tagline { font-size: 32px; letter-spacing: 12px; }
+            .tagline-wrapper { height: 70px; }
+        }
+        @media (max-width: 480px) {
+            .main-title { font-size: 110px; }
+            .main-title span { letter-spacing: 16px; margin-left: 16px; }
+            .tagline { font-size: 22px; letter-spacing: 8px; }
+            .tagline-wrapper { height: 50px; }
+            nav { padding: 20px 30px; flex-direction: column; gap: 10px; }
+            .nav-links { order: -1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-slider">
+        <div class="slide slide-1 active"></div>
+        <div class="slide slide-2"></div>
+        <div class="slide slide-3"></div>
+    </div>
+
+    <nav>
+        <div class="logo">BRIK</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Showcases</a>
+            <a href="#">Services</a>
+        </div>
+    </nav>
+
+    <div class="center-content">
+        <h1 class="main-title">
+            <span>B</span><span>R</span><span>I</span><span>K</span>
+        </h1>
+
+        <div class="tagline-wrapper">
+            <div class="tagline">Creative</div>
+            <div class="tagline">Solution</div>
+            <div class="tagline">Bangladesh</div>
+        </div>
+    </div>
+</body>
+</html>
